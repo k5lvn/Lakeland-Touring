@@ -1,0 +1,52 @@
+name: Publish business address
+on:
+  pull_request:
+    paths: ['business-address/**', '.github/workflows/business-address.yml']
+  push:
+    branches: [main]
+    paths: ['business-address/**', '.github/workflows/business-address.yml']
+permissions:
+  contents: read
+concurrency:
+  group: design-standard-release
+  cancel-in-progress: false
+jobs:
+  address:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: ${{ github.workspace }}/search-enquiries-20261125
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the address-only release using the existing publisher
+        run: |
+          mkdir .address-release
+          cp search-enquiries-20261125/publish.py .address-release/publish.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          config = json.loads(Path('business-address/edits.json').read_text())
+          release = Path('.address-release')
+          edits = {}
+          for rule in config['rules']:
+              for page in rule['pages']:
+                  edits.setdefault(page, []).append({
+                      'old': rule['old'], 'new': rule['new'], 'count': 1
+                  })
+          (release / 'edits.json').write_text(json.dumps(edits))
+          (release / 'site.json').write_text(json.dumps({'base': config['base']}))
+          PY
+      - if: github.event_name == 'pull_request'
+        name: Check edits against current public pages
+        run: python3 .address-release/publish.py
+      - if: github.event_name == 'push'
+        run: python3 -m pip -q install paramiko==3.5.1
+      - if: github.event_name == 'push'
+        name: Back up, update and verify the public pages
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_HOST_PUBLIC_KEY: ${{ secrets.SFTP_HOST_PUBLIC_KEY }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 .address-release/publish.py --publish
