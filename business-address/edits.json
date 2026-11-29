@@ -1,0 +1,35 @@
+{
+  "base": "https://lakelandtouring.uk/",
+  "rules": [
+    {
+      "old": "<span>Carlisle, Cumbria</span>",
+      "new": "<span>Business address: 52A Metcalf Street, Carlisle, CA2 5EU</span>",
+      "pages": [
+        "booking.html",
+        "caravan-hire-faq.html",
+        "cornwall-caravan-guide.html",
+        "cotswolds-caravan-guide.html",
+        "devon-caravan-guide.html",
+        "dorset-caravan-guide.html",
+        "dumfries-galloway-caravan-guide.html",
+        "explore-destinations.html",
+        "holiday-planner.html",
+        "index.html",
+        "lake-district-caravan-guide.html",
+        "northumberland-caravan-guide.html",
+        "peak-district-caravan-guide.html",
+        "reviews/index.html",
+        "scottish-borders-caravan-guide.html",
+        "somerset-caravan-guide.html",
+        "yorkshire-caravan-guide.html"
+      ]
+    },
+    {
+      "old": "\"address\": {\"@type\": \"PostalAddress\", \"addressLocality\": \"Carlisle\", \"addressRegion\": \"Cumbria\", \"addressCountry\": \"GB\"}",
+      "new": "\"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"52A Metcalf Street\", \"addressLocality\": \"Carlisle\", \"addressRegion\": \"Cumbria\", \"postalCode\": \"CA2 5EU\", \"addressCountry\": \"GB\"}",
+      "pages": [
+        "index.html"
+      ]
+    }
+  ]
+}
