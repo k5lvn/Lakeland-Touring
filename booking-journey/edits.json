@@ -1,0 +1,73 @@
+{
+  "index.html": [
+    {
+      "old": "<a class=\"lt-button\" href=\"/hire-calendar/\">Check availability</a>",
+      "new": "<a class=\"lt-button\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "count": 1
+    },
+    {
+      "old": "<a class=\"lt-button lt-header-cta\" href=\"#contact\">Plan Your Escape</a>",
+      "new": "<a class=\"lt-button lt-header-cta\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "count": 1
+    },
+    {
+      "old": "<a class=\"lt-button\" href=\"#contact\">Request Your Bespoke Quote</a>",
+      "new": "<a class=\"lt-button lt-outline\" href=\"#contact\">Request Your Bespoke Quote</a>",
+      "count": 1
+    },
+    {
+      "old": "<h2>Choose your escape.<br/><em>We’ll make it easy.</em></h2>",
+      "new": "<h2>Choose your escape.<br/><em>We’ll make it easy.</em></h2><p><strong>Seven-night hire:</strong> £695 low season · £795 mid season · £895 peak season. The hire diary shows the price for your dates, including available short breaks.</p><p><strong>Booking deposit:</strong> 25% of the booking price to secure your hire once we confirm your request. A separate refundable security deposit applies. We’ll confirm its amount and the payment and refund terms in your quote before you pay.</p><p><strong>Delivery example:</strong> a campsite 25 road miles from Carlisle adds £150 (100 miles across four journeys). With a £695 low-season week, that’s £845 for hire and delivery, before the separate campsite pitch fee.</p>",
+      "count": 1
+    },
+    {
+      "old": "<p><strong>Example:</strong> a campsite 100 miles away is 400 chargeable miles in total, so delivery costs £600.</p>",
+      "new": "<p>Your delivery total depends on the campsite’s road distance from Carlisle.</p>",
+      "count": 1
+    }
+  ],
+  "booking.html": [
+    {
+      "old": "<h1>Get a touring caravan hire quote</h1><p><a class=\"lt-button\" href=\"/hire-calendar/\">Check availability</a></p>",
+      "new": "<h1>Get a touring caravan hire quote</h1><p><a class=\"lt-button\" href=\"/hire-calendar/\">Check dates &amp; price</a></p><p><strong>Seven-night hire:</strong> £695 low season · £795 mid season · £895 peak season. The hire diary shows the price for your dates, including available short breaks.</p><p><strong>Booking deposit:</strong> 25% of the booking price to secure your hire once we confirm your request. A separate refundable security deposit applies. We’ll confirm its amount and the payment and refund terms in your quote before you pay.</p><p><strong>Delivery example:</strong> a campsite 25 road miles from Carlisle adds £150 (100 miles across four journeys). With a £695 low-season week, that’s £845 for hire and delivery, before the separate campsite pitch fee.</p>",
+      "count": 1
+    },
+    {
+      "old": "<a class=\"lt-button lt-header-cta\" href=\"/#contact\">Plan Your Escape</a>",
+      "new": "<a class=\"lt-button lt-header-cta\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "count": 1
+    },
+    {
+      "old": "A 100-mile one-way delivery is 400 chargeable miles, or £600 in total.",
+      "new": "Your delivery quote is based on road distance from Carlisle.",
+      "count": 1
+    }
+  ],
+  "reviews/index.html": [
+    {
+      "old": "<a href=\"#how\">Our Experience</a>",
+      "new": "<a href=\"/#how\">Our Experience</a>",
+      "count": 1
+    },
+    {
+      "old": "<a href=\"#caravan\">Gallery</a>",
+      "new": "<a href=\"/#caravan\">Gallery</a>",
+      "count": 1
+    },
+    {
+      "old": "<a href=\"#pricing\">Quotations</a>",
+      "new": "<a href=\"/#pricing\">Quotations</a>",
+      "count": 1
+    },
+    {
+      "old": "<a href=\"#contact\">Contact</a>",
+      "new": "<a href=\"/#contact\">Contact</a>",
+      "count": 1
+    },
+    {
+      "old": "<a class=\"lt-button lt-header-cta\" href=\"#contact\">Plan Your Escape</a>",
+      "new": "<a class=\"lt-button lt-header-cta\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "count": 1
+    }
+  ]
+}
