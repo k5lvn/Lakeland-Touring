@@ -69,5 +69,22 @@
       "new": "<a class=\"lt-button lt-header-cta\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
       "count": 1
     }
+  ],
+  "caravan-hire-faq.html": [
+    {
+      "old": "<a class=\"lt-button lt-header-cta\" href=\"/#contact\">Plan Your Escape</a>",
+      "new": "<a class=\"lt-button lt-header-cta\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "count": 1
+    },
+    {
+      "old": "<p>Hire is individually quoted around dates, duration, guests and destination. We confirm your selected hire option, delivery charge where applicable, inclusions, payment terms and any deposit before booking. Campsite fees are separate.</p>",
+      "new": "<p>Seven-night caravan hire is £695 in low season, £795 in mid season and £895 in peak season for eligible dates. The <a href=\"/hire-calendar/\">hire diary</a> shows the price for your dates and any available short breaks.</p><p>We confirm delivery and optional extras in your quote. You book and pay the campsite pitch separately.</p>",
+      "count": 1
+    },
+    {
+      "old": "<p>Send your dates, guests, destination and preferred hire option. We confirm availability, practical arrangements and your quote personally. Online instant booking is not available.</p><a class=\"lt-button\" href=\"/#contact\">Request Your Bespoke Quote</a>",
+      "new": "<p>Choose your dates in the hire diary and submit an enquiry with your guest count and preferred hire option. An enquiry does not hold or confirm dates. We’ll confirm availability and your quote before you pay.</p><p>A 25% booking deposit secures your hire once we confirm your request. A separate refundable security deposit applies. We’ll confirm its amount and the payment and refund terms in your quote.</p><a class=\"lt-button\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "count": 1
+    }
   ]
 }

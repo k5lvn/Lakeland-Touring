@@ -255,3 +255,5 @@
 @media (max-width: 360px) and (orientation: portrait) {
   .booking-app .calendar-panel { padding-inline: 6px; }
 }
+
+#request label[hidden] { display: none; }

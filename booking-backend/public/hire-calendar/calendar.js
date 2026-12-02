@@ -115,12 +115,23 @@ el('prev').onclick=()=>navigate(-1);el('next').onclick=()=>navigate(1);
 el('length').onchange=e=>{nights=Number(e.target.value);issued=null;render();};
 el('continue').onclick=()=>{el('message').textContent='';el('details').showModal();};
 document.querySelector('.close').onclick=()=>el('details').close();
-el('request').onsubmit=async e=>{
+const requestForm=el('request');
+const {mode, details, campsite}=requestForm.elements;
+function updateHireOption() {
+  const delivered=mode.value==='delivery';
+  el('tow-details').hidden=details.disabled=delivered;
+  details.required=!delivered;
+  el('campsite-details').hidden=campsite.disabled=!delivered;
+  campsite.required=delivered;
+}
+mode.addEventListener('change',updateHireOption);
+updateHireOption();
+requestForm.onsubmit=async e=>{
   e.preventDefault();const button=e.submitter;button.disabled=true;
   try {
     const data=Object.fromEntries(new FormData(e.target));
     if(!diary || !start)throw Error('Please select your stay again.');
-    const request={...data,start,nights,attempt,expected:hirePrice(start,nights),csrf:diary.csrf};
+    const request={...data,guest_count:Number(data.guest_count),start,nights,attempt,expected:hirePrice(start,nights),csrf:diary.csrf};
     const response=await fetch('request.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
     const result=await response.json();if(!response.ok)throw Error(result.error || 'Please try again.');
     issued=result.reference;el('details').close();el('notice').replaceChildren('Request '+issued+' is awaiting approval. ');

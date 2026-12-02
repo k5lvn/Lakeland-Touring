@@ -26,6 +26,7 @@ function deliverMail(PDO $db,array $c): void {
             $subject=$new?'A hire request needs review':($state==='approved'?'Your holiday countdown starts here':'Your hire request');
             $title=$new?'New hire request':($state==='approved'?'Your holiday is booked.':statusLabel($state));
             $message='<div style="max-width:560px;font:16px/1.55 Arial;color:#14383a"><div style="background:#12323b url('.$c['origin'].'/hire-calendar/lake.webp) center/cover;padding:32px;color:white"><p>Lakeland Touring</p><h1>'.h($title).'</h1></div><div style="padding:22px"><p>'.h($dateText).' · Elddis Avanté 866</p>';
+            if ($party=partySummary($guest)) $message.='<p>'.h($party).'</p>';
             if ($state==='approved') {
                 $days=max(0,(int)$now->diff($arrival)->format('%r%a'));
                 $message.='<h2>'.$days.' days to go</h2><p>As of '.h($now->format('j F Y')).'.</p>';
