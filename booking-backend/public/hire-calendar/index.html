@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Availability &amp; hire requests | Lakeland Touring</title>
-  <link rel="stylesheet" href="calendar.css?v=portrait-rates-1">
-  <script src="calendar.js?v=seasonal-rates-1" defer></script>
+  <link rel="stylesheet" href="calendar.css?v=enquiry-details-1">
+  <script src="calendar.js?v=enquiry-details-1" defer></script>
 </head>
 <body class="guest-diary">
   <div class="booking-app">
@@ -89,13 +89,28 @@
       <p id="recap"></p>
       <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
       <label>Email address<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+      <label>Number of guests
+        <select name="guest_count" required>
+          <option value="">Select party size</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+        </select>
+      </label>
       <label>Hire option
         <select name="mode">
           <option value="self-tow">Self-tow from Carlisle</option>
           <option value="delivery">Delivery to an approved campsite</option>
         </select>
       </label>
-      <label id="place-label">Tow vehicle or campsite details<textarea name="details" required maxlength="600" rows="2"></textarea></label>
+      <label id="tow-details">Tow vehicle details<textarea name="details" required maxlength="600" rows="2"></textarea></label>
+      <label id="campsite-details" hidden>Campsite name and location or postcode
+        <input name="campsite" maxlength="200" disabled>
+      </label>
+      <p class="note">An enquiry does not hold or confirm dates.</p>
       <p class="note">The hire price covers the caravan. We’ll quote any delivery charge separately before approval.</p>
       <button class="cta" type="submit">Submit request</button>
       <p id="message" role="status"></p>

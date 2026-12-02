@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-use function HireCalendar\{settings,database,receipt,row,h,statusLabel,pounds};
+use function HireCalendar\{settings,database,receipt,row,h,statusLabel,pounds,partySummary};
 use function TouringBooking\dateValue;
 require __DIR__.'/calendar.php';
 header('Cache-Control: private, no-store');
@@ -19,6 +19,7 @@ try {
     }
     $r=row(database($c),$id);
     $q=json_decode($r['quote'],true,512,JSON_THROW_ON_ERROR);
+    $party=partySummary(json_decode($r['customer'],true,512,JSON_THROW_ON_ERROR));
     $arrival=dateValue($r['start']); $departure=dateValue($r['end']);
     $time=$q['handover']??null;
     $target=$time ? new DateTimeImmutable($r['start'].' '.$time,$arrival->getTimezone()) : $arrival;
@@ -45,7 +46,8 @@ try {
 <p><?=h((string)$q['nights'])?> nights · Elddis Avanté 866</p>
 <?php if($active): ?><p><?= $time?'Handover at '.h($time).' UK time.':'We’ll agree your handover time with you.' ?></p><?php endif; ?>
 <?php if($q['hire_pence']!==null): ?><p>Caravan hire <?=h(pounds($q['hire_pence']))?></p><?php endif; ?>
-<?php if ($r['state']==='requested'): ?><p>We’ve received your request. We’ll check availability and get back to you.</p><?php endif; ?>
+<?php if ($party !== ''): ?><p><?=h($party)?></p><?php endif; ?>
+<?php if ($r['state']==='requested'): ?><p>We’ve received your request. An enquiry does not hold or confirm dates. We’ll check availability and get back to you.</p><?php endif; ?>
 <?php if ($r['state']==='goodwill'): ?><p>We’re holding these dates for you. Your booking deposit is still due.</p><?php endif; ?>
 <a href="/booking.html">Contact Lakeland Touring</a></section>
 </main></body></html>

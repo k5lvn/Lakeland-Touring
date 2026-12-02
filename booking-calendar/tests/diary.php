@@ -22,7 +22,7 @@ try {
     database($c);
     refuses(fn()=>available($db,'2099-08-13','2099-08-15'));
     available($db,'2099-08-20','2099-08-27');
-    $guest=['name'=>'Fixture','email'=>'test@example.invalid','details'=>'Test caravan','mode'=>'self-tow','start'=>'2099-08-20','nights'=>7,'expected'=>null];
+    $guest=['name'=>'Fixture','email'=>'test@example.invalid','details'=>'Test caravan','mode'=>'self-tow','guest_count'=>2,'start'=>'2099-08-20','nights'=>7,'expected'=>null];
     $request=bin2hex(random_bytes(20));
     requestStay($db,$c,$request,$guest);
     refuses(fn()=>decide($db,$c,$request,'approved'));

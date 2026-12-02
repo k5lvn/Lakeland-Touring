@@ -182,21 +182,37 @@ function scheduleMail(PDO $db,string $id,string $state): void {
     $db->prepare('INSERT OR IGNORE INTO calendar_mail(booking,status) VALUES (?,?)')->execute([$id,$state]);
 }
 function requestStay(PDO $db,array $c,string $id,array $input): array {
+    $mode=$input['mode']??null;
+    if (!in_array($mode,['self-tow','delivery'],true)) throw new Failure('Please check your hire option.');
     foreach(['name'=>100,'email'=>254,'details'=>600] as $field=>$max){
-        $v=$input[$field]??null;
-        if(!is_string($v) || trim($v)==='' || strlen($v)>$max || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f]/',$v))throw new Failure('Please check your contact and hire details.');
+        $v=$input[$field]??($field==='details' && $mode==='delivery'?'':null);
+        if(!is_string($v) || (trim($v)==='' && !($field==='details' && $mode==='delivery')) || strlen($v)>$max || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f]/',$v))throw new Failure('Please check your contact and hire details.');
         $customer[$field]=trim($v);
     }
-    if(!filter_var($customer['email'],FILTER_VALIDATE_EMAIL) || !in_array($input['mode']??'',['self-tow','delivery'],true))throw new Failure('Please check your email and hire option.');
-    $customer['mode']=$input['mode'];
+    if (!filter_var($customer['email'],FILTER_VALIDATE_EMAIL)) throw new Failure('Please check your email address.');
+    $customer['mode']=$mode;
+    $legacy=!array_key_exists('guest_count',$input);
+    if (!$legacy) {
+        $guestCount=$input['guest_count'];
+        if (!is_int($guestCount) || $guestCount<1 || $guestCount>6) throw new Failure('Choose a guest count from 1 to 6.');
+        $customer['guest_count']=$guestCount;
+        if ($mode==='delivery') {
+            $campsite=$input['campsite']??null;
+            if (!is_string($campsite) || trim($campsite)==='' || strlen($campsite)>200 || preg_match('/[[:cntrl:]]/',$campsite)) {
+                throw new Failure('Enter the campsite name and location or postcode.');
+            }
+            $customer['campsite']=trim($campsite);
+        }
+    }
     if(!is_int($input['nights']??null) || !is_string($input['start']??null))throw new Failure('Invalid stay.');
     $q=price($c,$input['start'],$input['nights']);
     if($q['hire_pence']!==($input['expected']??null))throw new Failure('The tariff has changed. Please select your dates again.',409);
-    return transaction($db,function()use($db,$id,$q,$customer,$c){
+    return transaction($db,function()use($db,$id,$q,$customer,$c,$legacy){
         $prior=$db->prepare('SELECT quote,customer FROM bookings WHERE id=?');$prior->execute([$id]);
         if($existing=$prior->fetch(PDO::FETCH_ASSOC)){
             if($existing['quote']!==json_encode($q) || $existing['customer']!==json_encode($customer))throw new Failure('A request was already sent. Refresh to start another.',409);
         }else{
+            if ($legacy) throw new Failure('Refresh the hire diary and choose a guest count from 1 to 6.');
             available($db,$q['start'],$q['end']);
             $db->prepare("INSERT INTO bookings(id,start,end,state,quote,customer,created,terms_version) VALUES(?,?,?,'requested',?,?,?,'operator-request-v1')")
                ->execute([$id,$q['start'],$q['end'],json_encode($q),json_encode($customer),time()]);
@@ -266,6 +282,12 @@ function decide(PDO $db,array $c,string $id,string $action,?int $agreedPrice=nul
         $db->prepare('UPDATE bookings SET state=?,quote=? WHERE id=?')->execute([$action,json_encode($q),$id]);
         if (json_decode($r['customer'],true)['email']!=='') scheduleMail($db,$id,$action);
     });
+}
+function partySummary(array $customer): string {
+    if (!isset($customer['guest_count'])) return '';
+    $count=$customer['guest_count'];
+    $summary=$count.($count===1?' guest':' guests');
+    return isset($customer['campsite']) ? $summary.' · Campsite: '.$customer['campsite'] : $summary;
 }
 function h(string $s): string {return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function pounds(int $v): string {return '£'.number_format($v/100,2);}

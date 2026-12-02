@@ -214,7 +214,8 @@ try {
     <p class="stay"><?=h($arrival->format('j M Y'))?> to <?=h($return->format('j M Y'))?></p>
     <p class="hire"><?=h((string)$quote['nights'])?> nights · <?= $quote['hire_pence']===null?'Price to agree':h(pounds($quote['hire_pence'])).' hire' ?> · <?=h(['delivery'=>'Delivered','self-tow'=>'Self-tow','undecided'=>'Hire option to confirm'][$guest['mode']])?></p>
     <p class="contact"><a href="mailto:<?=h($guest['email'])?>"><?=h($guest['email'])?></a></p>
-    <p class="notes"><?=h($guest['details'])?></p>
+    <?php if ($party=\HireCalendar\partySummary($guest)): ?><p class="notes"><?=h($party)?></p><?php endif; ?>
+    <?php if ($guest['details'] !== ''): ?><p class="notes"><?=h($guest['details'])?></p><?php endif; ?>
     <?php if (in_array($state,['goodwill','approved'],true)): ?><p><a href="../status.php?key=<?=h(\HireCalendar\receipt($c,$r['id']))?>">Open guest’s private holiday page</a></p>
     <form method="post"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="id" value="<?=h($r['id'])?>"><label>Agreed handover (UK time) <input required type="time" name="handover" value="<?=h($quote['handover']??'')?>"></label><button name="save_time" value="1">Save handover time</button></form><?php endif; ?>
     <?php if ($state === 'goodwill' && $r['end'] >= $today): ?>
