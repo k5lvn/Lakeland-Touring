@@ -92,7 +92,7 @@
     },
     {
       "old": "<p class=\"note\">The hire price covers the caravan. We’ll quote any delivery charge separately before approval.</p>",
-      "new": "<p class=\"note\">The hire price covers the caravan. We’ll quote any delivery charge separately before approval.</p>\n      <p class=\"note\" id=\"request-privacy\">We use your details to check and reply to your request. <a href=\"/booking.html#enquiry-privacy\" target=\"_blank\" rel=\"noopener\">Hire enquiry privacy (opens in a new tab)</a>.</p>",
+      "new": "<p class=\"note\">Hire only. Delivery is quoted separately.</p>\n      <p class=\"note\" id=\"request-privacy\">We use your details to reply. <a href=\"/booking.html#enquiry-privacy\" target=\"_blank\" rel=\"noopener\" aria-label=\"Enquiry privacy (opens in a new tab)\">Enquiry privacy</a>.</p>",
       "count": 1
     },
     {
@@ -102,7 +102,7 @@
     },
     {
       "old": "</head>",
-      "new": "<style id=\"lt-booking-polish-20261204\">\n.diary-costs {margin-block: 0 .9rem}\n.diary-costs a,#request-privacy a,.diary-footer a {color:#c2f2e7;text-underline-offset:.18em;overflow-wrap:anywhere}\n#rate-note {margin-block:.35rem .6rem}\n.diary-footer {border-top:1px solid #9cd2c355;padding:18px 8px max(18px,env(safe-area-inset-bottom));margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:#d7eee8}\n.diary-footer-mark,.diary-footer nav {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}\n.diary-footer-mark img {width:90px;height:auto;object-fit:contain}\n.diary-footer a,.diary-footer nav a {display:inline-flex;align-items:center;min-height:44px}\n.diary-footer a:focus-visible,#request-privacy a:focus-visible,.diary-costs a:focus-visible {outline:2px solid #c2f2e7;outline-offset:3px}\n</style>\n</head>",
+      "new": "<style id=\"lt-booking-polish-20261204\">\n.diary-costs {margin-block: 0 .9rem}\n.diary-costs a,#request-privacy a,.diary-footer a {color:#c2f2e7;text-underline-offset:.18em;overflow-wrap:anywhere}\n#rate-note {margin-block:.35rem .6rem}\n.diary-footer {border-top:1px solid #9cd2c355;padding:18px 8px max(18px,env(safe-area-inset-bottom));margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:#d7eee8}\n.diary-footer-mark,.diary-footer nav {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}\n.diary-footer-mark img {width:90px;height:auto;object-fit:contain}\n.diary-footer a,.diary-footer nav a {display:inline-flex;align-items:center;min-height:44px}\n@media(max-width:390px){\n #details {padding:18px 20px;max-height:calc(100dvh - 24px)}\n #request label {margin-block:9px 5px}\n #request .note {margin-block:6px}\n #request .cta {margin-top:10px;min-height:44px}\n}\n.diary-footer a:focus-visible,#request-privacy a:focus-visible,.diary-costs a:focus-visible {outline:2px solid #c2f2e7;outline-offset:3px}\n</style>\n</head>",
       "count": 1
     }
   ]
