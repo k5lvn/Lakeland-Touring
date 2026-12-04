@@ -1,0 +1,38 @@
+name: Publish Touring mobile booking and diary polish
+on:
+  pull_request:
+    paths: ['touring-mobile-diary-20261204/**', '.github/workflows/touring-mobile-diary-20261204.yml']
+  push:
+    branches: [main]
+    paths: ['touring-mobile-diary-20261204/**', '.github/workflows/touring-mobile-diary-20261204.yml']
+permissions:
+  contents: read
+concurrency:
+  group: design-standard-release
+  cancel-in-progress: false
+jobs:
+  touring-mobile-diary-20261204:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: ${{ github.workspace }}/search-enquiries-20261125
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the booking journey release using the existing publisher
+        run: |
+          mkdir .touring-mobile-release
+          cp search-enquiries-20261125/publish.py touring-mobile-diary-20261204/edits.json .touring-mobile-release/
+          printf '%s\n' '{"base":"https://lakelandtouring.uk/"}' > .touring-mobile-release/site.json
+      - if: github.event_name == 'pull_request'
+        name: Check edits against current public pages
+        run: python3 .touring-mobile-release/publish.py
+      - if: github.event_name == 'push'
+        run: python3 -m pip -q install paramiko==3.5.1
+      - if: github.event_name == 'push'
+        name: Back up, update and verify the public pages
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_HOST_PUBLIC_KEY: ${{ secrets.SFTP_HOST_PUBLIC_KEY }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 .touring-mobile-release/publish.py --publish

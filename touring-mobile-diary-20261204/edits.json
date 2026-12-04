@@ -1,0 +1,109 @@
+{
+  "index.html": [
+    {
+      "old": "<p class=\"lt-lead\">Tow it yourself or have it delivered.</p>",
+      "new": "<p class=\"lt-lead\">Tow it yourself or have it delivered.</p><div class=\"lt-primary-booking\"><a class=\"lt-button\" href=\"/hire-calendar/\">Check dates &amp; price</a></div>",
+      "count": 1
+    },
+    {
+      "old": "<div class=\"lt-actions\"><a class=\"lt-button\" href=\"/hire-calendar/\">Check dates &amp; price</a>",
+      "new": "<div class=\"lt-actions\">",
+      "count": 1
+    },
+    {
+      "old": "</head>",
+      "new": "<style id=\"lt-booking-polish-20261204\">\n@media (max-width: 700px) {\n body #lt-analytics-banner {\n   inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));\n   padding:10px 12px; font-size:.875rem; line-height:1.35; max-height:55dvh; overflow:auto;\n }\n body #lt-analytics-banner p {margin:0 0 8px}\n body #lt-analytics-banner .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}\n body #lt-analytics-banner button {min-block-size:44px;padding:4px 6px;overflow-wrap:anywhere}\n body #lt-analytics-banner :is(button,a):focus-visible {outline:2px solid #baf6ef;outline-offset:2px}\n}\n\n.lt-hero-content .lt-primary-booking {margin-block:16px 18px}\n@media(max-width:700px) {\n .lt-hero-content .lt-primary-booking {margin-block:12px 16px}\n .lt-hero-content .lt-primary-booking .lt-button {min-height:44px}\n}\n</style>\n</head>",
+      "count": 1
+    }
+  ],
+  "booking.html": [
+    {
+      "old": "</main>",
+      "new": "<section class=\"lt-section lt-enquiry-main\" id=\"enquiry-privacy\" aria-labelledby=\"enquiry-privacy-heading\"><h2 id=\"enquiry-privacy-heading\">Your hire enquiry details</h2><p>Lakeland Touring uses the contact details, dates and hire information you provide to check availability, reply to your request and arrange your hire if you go ahead. Please do not include card details in your enquiry.</p><p>To ask about the information you have sent us, email <a href=\"mailto:LakelandTouring@Worx365Group.uk\">Lakeland Touring</a>.</p></section></main>",
+      "count": 1
+    },
+    {
+      "old": "</head>",
+      "new": "<style id=\"lt-booking-polish-20261204\">\n@media (max-width: 700px) {\n body #lt-analytics-banner {\n   inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));\n   padding:10px 12px; font-size:.875rem; line-height:1.35; max-height:55dvh; overflow:auto;\n }\n body #lt-analytics-banner p {margin:0 0 8px}\n body #lt-analytics-banner .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}\n body #lt-analytics-banner button {min-block-size:44px;padding:4px 6px;overflow-wrap:anywhere}\n body #lt-analytics-banner :is(button,a):focus-visible {outline:2px solid #baf6ef;outline-offset:2px}\n}\n\n@media(max-width:767px){\n main .lt-hire-option :is(h2,h3) {font-size:clamp(1.375rem,6.2vw,1.625rem);line-height:1.2;margin-block-end:.55em}\n}\n\n#enquiry-privacy {scroll-margin-block-start:8rem}\n</style>\n</head>",
+      "count": 1
+    }
+  ],
+  "holiday-planner.html": [
+    {
+      "old": "</head>",
+      "new": "<style id=\"lt-booking-polish-20261204\">\n@media (max-width: 700px) {\n body #lt-analytics-banner {\n   inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));\n   padding:10px 12px; font-size:.875rem; line-height:1.35; max-height:55dvh; overflow:auto;\n }\n body #lt-analytics-banner p {margin:0 0 8px}\n body #lt-analytics-banner .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}\n body #lt-analytics-banner button {min-block-size:44px;padding:4px 6px;overflow-wrap:anywhere}\n body #lt-analytics-banner :is(button,a):focus-visible {outline:2px solid #baf6ef;outline-offset:2px}\n}\n\n@media(max-width:767px){\n main .lt-hire-option :is(h2,h3) {font-size:clamp(1.375rem,6.2vw,1.625rem);line-height:1.2;margin-block-end:.55em}\n}\n</style>\n</head>",
+      "count": 1
+    }
+  ],
+  "caravan-hire-faq.html": [
+    {
+      "old": "</head>",
+      "new": "<style id=\"lt-booking-polish-20261204\">\n@media (max-width: 700px) {\n body #lt-analytics-banner {\n   inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));\n   padding:10px 12px; font-size:.875rem; line-height:1.35; max-height:55dvh; overflow:auto;\n }\n body #lt-analytics-banner p {margin:0 0 8px}\n body #lt-analytics-banner .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}\n body #lt-analytics-banner button {min-block-size:44px;padding:4px 6px;overflow-wrap:anywhere}\n body #lt-analytics-banner :is(button,a):focus-visible {outline:2px solid #baf6ef;outline-offset:2px}\n}\n\n@media(max-width:767px){\n main .lt-hire-option :is(h2,h3) {font-size:clamp(1.375rem,6.2vw,1.625rem);line-height:1.2;margin-block-end:.55em}\n}\n\n@media(max-width:767px){\n main.touring-practical h1 {line-height:1.16}\n main.touring-practical .lt-section h2 {font-size:clamp(1.5rem,6.5vw,1.875rem);line-height:1.2}\n}\n</style>\n</head>",
+      "count": 1
+    }
+  ],
+  "hire-calendar/calendar.js": [
+    {
+      "old": "link.textContent='View your request and confirmation'",
+      "new": "link.textContent='View request status'",
+      "count": 1
+    }
+  ],
+  "hire-calendar/index.html": [
+    {
+      "old": "calendar.js?v=enquiry-details-1",
+      "new": "calendar.js?v=booking-polish-20261204",
+      "count": 1
+    },
+    {
+      "old": "<div class=\"total\"><span>Caravan hire total</span><strong id=\"total\">—</strong></div>",
+      "new": "<div class=\"total\"><span>Caravan hire total</span><strong id=\"total\">—</strong></div>\n            <p class=\"note diary-costs\" id=\"diary-costs\">Caravan hire only. Delivery, if chosen, and the campsite pitch are separate. Once we confirm your hire, a 25% booking deposit secures it. A separate refundable security deposit applies. <a href=\"/booking.html\">See costs and an example</a>.</p>",
+      "count": 1
+    },
+    {
+      "old": "<button id=\"continue\" class=\"cta\" type=\"button\" disabled>",
+      "new": "<button id=\"continue\" class=\"cta\" type=\"button\" aria-describedby=\"diary-costs\" disabled>",
+      "count": 1
+    },
+    {
+      "old": "            <p class=\"note\" id=\"rate-note\">Each date shows the nightly rate for a seven-night hire. Select an arrival date to see the total and any short-break rates.</p>\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "<div id=\"week\" class=\"week\" aria-hidden=\"true\"></div>",
+      "new": "<p class=\"note\" id=\"rate-note\">Prices on dates are nightly rates for seven-night hires. Pick an arrival and stay length to see the total for your dates.</p>\n            <div id=\"week\" class=\"week\" aria-hidden=\"true\"></div>",
+      "count": 1
+    },
+    {
+      "old": "<option value=\"delivery\">Delivery to an approved campsite</option>",
+      "new": "<option value=\"delivery\">Campsite delivery</option>",
+      "count": 1
+    },
+    {
+      "old": "<label id=\"campsite-details\" hidden>Campsite name and location or postcode",
+      "new": "<label id=\"campsite-details\" hidden>Approved campsite name and location or postcode",
+      "count": 1
+    },
+    {
+      "old": "<form id=\"request\">",
+      "new": "<form id=\"request\" aria-describedby=\"request-privacy\">",
+      "count": 1
+    },
+    {
+      "old": "<p class=\"note\">The hire price covers the caravan. We’ll quote any delivery charge separately before approval.</p>",
+      "new": "<p class=\"note\">Hire only. Delivery is quoted separately.</p>\n      <p class=\"note\" id=\"request-privacy\">We use your details to reply. <a href=\"/booking.html#enquiry-privacy\" target=\"_blank\" rel=\"noopener\" aria-label=\"Enquiry privacy (opens in a new tab)\">Enquiry privacy</a>.</p>",
+      "count": 1
+    },
+    {
+      "old": "    </main>\n  </div>",
+      "new": "    </main>\n    <footer class=\"diary-footer\" aria-label=\"Lakeland Touring support\">\n      <a class=\"diary-footer-mark\" href=\"https://worx365group.uk/\">\n        <img src=\"https://worx365group.uk/assets/worx365-logo-transparent.png\" width=\"200\" height=\"60\" loading=\"lazy\" alt=\"Worx365 Group\"> Part of Worx365 Group\n      </a>\n      <nav aria-label=\"Hire help\">\n        <a href=\"/booking.html\">Contact and costs</a>\n        <a href=\"/caravan-hire-faq.html\">Hire FAQs</a>\n        <a href=\"/booking.html#enquiry-privacy\">Enquiry privacy</a>\n      </nav>\n    </footer>\n  </div>",
+      "count": 1
+    },
+    {
+      "old": "</head>",
+      "new": "<style id=\"lt-booking-polish-20261204\">\n.diary-costs {margin-block: 0 .9rem}\n.diary-costs a,#request-privacy a,.diary-footer a {color:#c2f2e7;text-underline-offset:.18em;overflow-wrap:anywhere}\n#rate-note {margin-block:.35rem .6rem}\n.diary-footer {border-top:1px solid #9cd2c355;padding:18px 8px max(18px,env(safe-area-inset-bottom));margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:#d7eee8}\n.diary-footer-mark,.diary-footer nav {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}\n.diary-footer-mark img {width:90px;height:auto;object-fit:contain}\n.diary-footer a,.diary-footer nav a {display:inline-flex;align-items:center;min-height:44px}\n@media(max-width:390px){\n #details {padding:18px 20px;max-height:calc(100dvh - 24px)}\n #request label {margin-block:9px 5px}\n #request .note {margin-block:6px}\n #request .cta {margin-top:10px;min-height:44px}\n}\n.diary-footer a:focus-visible,#request-privacy a:focus-visible,.diary-costs a:focus-visible {outline:2px solid #c2f2e7;outline-offset:3px}\n</style>\n</head>",
+      "count": 1
+    }
+  ]
+}
