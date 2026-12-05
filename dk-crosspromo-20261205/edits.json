@@ -1,0 +1,9 @@
+{
+  "hire-calendar/index.html": [
+    {
+      "old": "        <a href=\"/booking.html#enquiry-privacy\">Enquiry privacy</a>\n      </nav>\n    </footer>",
+      "new": "        <a href=\"/booking.html#enquiry-privacy\">Enquiry privacy</a>\n      </nav>\n      <p id=\"dk-diary-credit\" style=\"flex:0 0 100%;margin:.2rem 0 0;font-size:.875rem;line-height:1.5\">Digital Kinetics built this diary so visitors can check dates and request a stay. <a href=\"https://www.digitalkinetics.uk/trade-advantage/\" referrerpolicy=\"strict-origin-when-cross-origin\">Explore websites for service businesses</a>.</p>\n    </footer>",
+      "count": 1
+    }
+  ]
+}
