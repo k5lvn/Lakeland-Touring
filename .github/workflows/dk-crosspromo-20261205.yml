@@ -1,0 +1,38 @@
+name: Publish Digital Kinetics hire diary credit
+on:
+  pull_request:
+    paths: ['dk-crosspromo-20261205/**', '.github/workflows/dk-crosspromo-20261205.yml']
+  push:
+    branches: [main]
+    paths: ['dk-crosspromo-20261205/**', '.github/workflows/dk-crosspromo-20261205.yml']
+permissions:
+  contents: read
+concurrency:
+  group: design-standard-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/search-enquiries-20261125
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the existing guarded publisher
+        run: |
+          mkdir .touring-credit-release
+          cp search-enquiries-20261125/publish.py dk-crosspromo-20261205/edits.json .touring-credit-release/
+          printf '%s\n' '{"base":"https://lakelandtouring.uk/"}' > .touring-credit-release/site.json
+      - if: github.event_name == 'pull_request'
+        name: Check the edit against the live diary
+        run: python3 .touring-credit-release/publish.py
+      - if: github.event_name == 'push'
+        run: python3 -m pip -q install paramiko==3.5.1
+      - if: github.event_name == 'push'
+        name: Back up, publish and verify the diary
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_HOST_PUBLIC_KEY: ${{ secrets.SFTP_HOST_PUBLIC_KEY }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 .touring-credit-release/publish.py --publish
