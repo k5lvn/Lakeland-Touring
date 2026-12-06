@@ -26,11 +26,14 @@ jobs:
           from pathlib import PurePosixPath
           from transfer import Host, read
           with closing(Host()) as host:
-              raw=host.run(lambda s:read(s,PurePosixPath('/hire-calendar/mail.php')))
+              raw=host.run(lambda s:read(s,PurePosixPath('/public/hire-calendar/mail.php')))
           if not raw:
               raise SystemExit('Handler missing')
           t=raw.decode('utf-8')
           print('sha256',hashlib.sha256(raw).hexdigest())
+          print('configured brand address present:', 'lakelandtouring@worx365group.uk' in t.lower())
+          print('target Google address present:', 'info.lakelandtouring@gmail.com' in t.lower())
+          print('literal group From:', any('from' in ln.lower() and '@worx365group.uk' in ln.lower() for ln in t.splitlines()))
           for n, ln in enumerate(t.splitlines(),1):
               checks = { 'native mail':r'\bmail\s*\(', 'SMTP':r'\b(?:smtp|PHPMailer|isSMTP|SMTPAuth)\b', 'reply-to':r'reply[-_ ]to|addReplyTo', 'blind copy':r'\bbcc\b|addBCC', 'header from':r"['\"]From['\"]|From:|setFrom", 'configuration include':r'\b(?:require|include)(?:_once)?\b', 'curl':r'curl_(?:init|exec)', 'sender parameter':r'\-f', 'reference':r'\b(?:reference|ref)\b' }
               found=[name for name,rx in checks.items() if re.search(rx,ln,re.I)]
