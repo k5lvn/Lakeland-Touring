@@ -1,0 +1,19 @@
+{
+  "lake-district-caravan-guide.html": [
+    {
+      "old": "<h1>Our home ground. Your first escape.</h1>",
+      "new": "<h1>Lake District caravan holidays and touring campsites</h1>",
+      "count": 1
+    },
+    {
+      "old": "content=\"Plan a The Lake District, Cumbria caravan break with practical touring-site notes, checked operator links and clear pitch-fit and cost checks.\"",
+      "new": "content=\"Plan a Lake District caravan holiday from Carlisle. Find confirmed touring pitches near Caldbeck and Ullswater, delivery options, arrival advice and campsite booking links.\"",
+      "count": 1
+    },
+    {
+      "old": "<h2>Campsites to investigate</h2>",
+      "new": "<section id=\"confirmed-campsites\" aria-labelledby=\"confirmed-campsites-title\">\n  <h2 id=\"confirmed-campsites-title\">Lake District campsites that accept our hire caravan</h2>\n  <p>These campsites have confirmed how our six-berth Elddis Avanté 866 can arrive. Ask Lakeland Touring about your hire dates, then book and pay for your pitch directly with the campsite. Confirm the pitch size, access and arrival time with the operator before paying.</p>\n  <div class=\"guide-grid\">\n    <article class=\"guide-camp\">\n      <h3>Wallace Lane Farm, near Caldbeck</h3>\n      <p><strong>Delivery or guest self-tow accepted by the campsite.</strong> Wallace Lane Farm recommends a fully serviced touring pitch or a hot-tub pitch. Check-in is from 1pm to 9pm, with self-check-in after 4.30pm in winter. Ask us which hire options are available for your dates.</p>\n      <a href=\"https://www.wallacelanefarm.co.uk/caldbeck-caravan-camping/\">View Wallace Lane Farm touring pitches and booking</a>\n    </article>\n    <article class=\"guide-camp\">\n      <h3>The Quiet Site, Ullswater</h3>\n      <p><strong>Lakeland Touring delivery only.</strong> Our caravan is close to the width limit on the smaller lanes. Arrange delivery, set-up and collection with us and confirm your pitch and dates with The Quiet Site.</p>\n      <a href=\"https://thequietsite.co.uk/accommodation/camping-and-touring-pitches/\">View The Quiet Site touring pitches and booking</a>\n    </article>\n  </div>\n  <p class=\"guide-meta\">Campsite arrangements confirmed on 10 December 2026.</p>\n</section>\n<h2>Campsites to investigate</h2>",
+      "count": 1
+    }
+  ]
+}
