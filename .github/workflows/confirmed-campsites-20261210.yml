@@ -1,0 +1,38 @@
+name: Publish confirmed Lake District campsites
+on:
+  pull_request:
+    paths: ['confirmed-campsites-20261210/**', '.github/workflows/confirmed-campsites-20261210.yml']
+  push:
+    branches: [main]
+    paths: ['confirmed-campsites-20261210/**', '.github/workflows/confirmed-campsites-20261210.yml']
+permissions:
+  contents: read
+concurrency:
+  group: design-standard-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/search-enquiries-20261125
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the existing guarded publisher
+        run: |
+          mkdir .touring-guide-release
+          cp search-enquiries-20261125/publish.py confirmed-campsites-20261210/edits.json .touring-guide-release/
+          printf '%s\n' '{"base":"https://lakelandtouring.uk/"}' > .touring-guide-release/site.json
+      - if: github.event_name == 'pull_request'
+        name: Check the edits against the live Lake District guide
+        run: python3 .touring-guide-release/publish.py
+      - if: github.event_name == 'push'
+        run: python3 -m pip -q install paramiko==3.5.1
+      - if: github.event_name == 'push'
+        name: Back up, publish and verify the Lake District guide
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_HOST_PUBLIC_KEY: ${{ secrets.SFTP_HOST_PUBLIC_KEY }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 .touring-guide-release/publish.py --publish
